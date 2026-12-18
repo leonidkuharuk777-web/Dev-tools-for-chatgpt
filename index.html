@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="OMNI Dev Tools — локальная рабочая память и инструменты для HTML-игр.">
+  <title>OMNI Dev Tools — Pocket</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#0d1017;--panel:#151a25;--panel2:#1b2230;--line:#2b3445;--text:#edf2fa;--muted:#9aa8bc;--accent:#79a8ff;--good:#65d6a3;--warn:#ffc66d;--bad:#ff7e89;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 85% -20%,#1d3150 0%,transparent 60%),var(--bg);color:var(--text);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1180px;margin:auto;padding:20px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#78aaff,#8a78ff);display:grid;place-items:center;color:#09111f;font-weight:900;font-size:18px;box-shadow:0 8px 30px #638dff35}.brand h1{font-size:18px;margin:0;letter-spacing:.3px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}.side{background:#111722cc;border:1px solid var(--line);border-radius:var(--radius);padding:10px;height:max-content;position:sticky;top:12px}.nav{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);text-align:left;border-radius:12px;padding:12px 11px;margin:2px 0}.nav.active{background:#26344c;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}.main{min-width:0}.hero{background:linear-gradient(120deg,#1a2940,#171d2a 65%);border:1px solid #34445d;border-radius:var(--radius);padding:20px;margin-bottom:16px}.eyebrow{color:#9fbfff;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:750}.hero h2{margin:7px 0 6px;font-size:24px}.hero p{margin:0;color:#b6c4d8;line-height:1.55;font-size:14px;max-width:760px}.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.pill{border:1px solid #40516c;background:#18263a;color:#cfe0ff;padding:5px 9px;border-radius:999px;font-size:11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(180deg,#171e2b,#131925);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.card h3{font-size:16px;margin:0 0 6px}.card p{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 14px}.section-head h2{font-size:21px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:12px;color:#bac7d9;font-weight:650}.input,textarea,select{width:100%;border:1px solid #354157;background:#0d131e;color:var(--text);border-radius:11px;padding:11px 12px;outline:none;min-width:0}.input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #79a8ff1a}textarea{min-height:132px;resize:vertical;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}.btn{border:1px solid #41516a;background:#25344a;color:#f1f6ff;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700}.btn.primary{background:linear-gradient(135deg,#79a8ff,#7e89ff);color:#07101e;border:0}.btn.ghost{background:#141b27}.btn.danger{border-color:#70414a;background:#351d27;color:#ffb1b8}.btn.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted);line-height:1.45}.notice{padding:11px 12px;border:1px solid #3e506b;border-radius:12px;background:#162238;color:#c9d9f1;font-size:12px;line-height:1.5}.notice.warn{border-color:#6e5633;background:#2a2115;color:#ffdfa7}.notice.good{border-color:#315f50;background:#142a23;color:#a9f0d1}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b111b;border:1px solid #29364a;border-radius:12px;padding:13px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:420px;overflow:auto}.project-list{display:flex;flex-direction:column;gap:8px}.project-item{width:100%;text-align:left;border:1px solid var(--line);background:#101722;border-radius:12px;padding:12px;color:var(--text)}.project-item.selected{border-color:#759fff;background:#192942}.project-item strong{display:block;font-size:13px}.project-item span{display:block;color:var(--muted);font-size:11px;margin-top:4px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#101722;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}.report-list{display:flex;flex-direction:column;gap:7px}.finding{padding:9px 11px;border-radius:10px;background:#101722;border:1px solid var(--line);font-size:12px;line-height:1.45}.finding.error{border-left:3px solid var(--bad)}.finding.warning{border-left:3px solid var(--warn)}.finding.info{border-left:3px solid var(--accent)}.finding.ok{border-left:3px solid var(--good)}.hidden{display:none!important}.footer{margin-top:18px;text-align:center;color:#7d8ba0;font-size:11px}.bottom-nav{display:none}.file-label{display:inline-flex;align-items:center;gap:8px}.file-label input{display:none}iframe.preview{width:100%;height:310px;border:1px solid var(--line);border-radius:12px;background:#fff}.tag{font-size:10px;padding:4px 7px;border-radius:999px;background:#26354c;color:#c6d8f4}.note{border:1px solid var(--line);background:#101722;border-radius:12px;padding:11px;margin-top:8px}.note .meta{font-size:10px;color:var(--muted);margin-bottom:5px}.note .body{font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{font-variant-numeric:tabular-nums}
+    @media(max-width:760px){.app{padding:14px 12px 100px}.layout{display:block}.side{display:none}.top{align-items:flex-start}.brand p{max-width:190px}.top-actions .btn{padding:8px 9px}.hero{padding:16px}.hero h2{font-size:21px}.grid,.two{grid-template-columns:1fr}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#0b1019ed;backdrop-filter:blur(16px);border-top:1px solid var(--line)}.bottom-nav .nav{justify-content:center;flex-direction:column;gap:2px;padding:7px 2px;margin:0;font-size:10px;text-align:center}.bottom-nav .nav .ico{font-size:17px}.stat-grid{grid-template-columns:repeat(3,1fr)}.section-head{display:block}.section-head .btn{margin-top:10px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">OD</div><div><h1>OMNI DEV TOOLS</h1><p>Pocket · инструменты для HTML-разработки</p></div></div>
+    <div class="top-actions">
+      <button class="btn ghost small" id="exportAllBtn">Экспорт</button>
+      <label class="btn ghost small file-label">Импорт<input type="file" id="importAllInput" accept="application/json,.json"></label>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="side" id="sideNav">
+      <button class="nav active" data-page="home"><span class="ico">⌂</span>Обзор</button>
+      <button class="nav" data-page="memory"><span class="ico">▤</span>Memory Core</button>
+      <button class="nav" data-page="doctor"><span class="ico">⌕</span>HTML Doctor</button>
+      <button class="nav" data-page="versions"><span class="ico">⇄</span>Version Guardian</button>
+      <button class="nav" data-page="fps"><span class="ico">◴</span>FPS Hunter</button>
+    </aside>
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="eyebrow">LOCAL WORKSPACE · 1.0</div>
+        <h2>Твои проекты. Твоя память. Твои инструменты.</h2>
+        <p>Работает прямо в браузере телефона. Данные сохраняются на этом устройстве, код не отправляется на сервер. Результаты можно скопировать в ChatGPT.</p>
+        <div class="pill-row"><span class="pill">Без регистрации</span><span class="pill">Без внешних библиотек</span><span class="pill">Поддержка Android</span><span class="pill">Офлайн после первой загрузки</span></div>
+      </section>
+      <div id="page-home" class="page">
+        <div class="grid">
+          <article class="card"><h3>▤ Memory Core</h3><p>Храни проекты, архитектуру, решения и список задач. Собирай краткий контекст для нового разговора с ChatGPT.</p><button class="btn primary" data-go="memory">Открыть память</button></article>
+          <article class="card"><h3>⌕ HTML Doctor</h3><p>Статический анализ HTML: дубли ID, ссылки на несуществующие элементы, viewport, скрипты и внешние ресурсы.</p><button class="btn primary" data-go="doctor">Проверить HTML</button></article>
+          <article class="card"><h3>⇄ Version Guardian</h3><p>Сравнивай две версии исходника и быстро находи добавленные и удалённые строки.</p><button class="btn primary" data-go="versions">Сравнить версии</button></article>
+          <article class="card"><h3>◴ FPS Hunter</h3><p>Запускай HTML в изолированном предпросмотре и измеряй частоту requestAnimationFrame и время кадра.</p><button class="btn primary" data-go="fps">Открыть профайлер</button></article>
+        </div>
+        <div class="card" style="margin-top:14px"><h3>Быстрый старт</h3><div class="notice">1. Создай проект в Memory Core.<br>2. Добавь туда заметки: технологии, текущая версия, что уже работает и что осталось.<br>3. Проверь HTML через Doctor.<br>4. Нажми «Скопировать контекст для ChatGPT» и вставь его в разговор.</div><p class="tiny" style="margin-top:10px">Это локальное веб-приложение, а не подключённый MCP-плагин ChatGPT. На текущем Free-аккаунте пользовательские MCP-серверы нельзя подключить непосредственно к ChatGPT; приложение даёт автономные инструменты и подготовленный контекст для передачи в чат.</p></div>
+      </div>
+      <div id="page-memory" class="page hidden">
+        <div class="section-head"><div><h2>Memory Core</h2><p>Локальная память проектов и решений.</p></div><button class="btn primary" id="newProjectBtn">＋ Новый проект</button></div>
+        <div class="two">
+          <div class="card"><h3>Мои проекты</h3><div id="projectList" class="project-list"></div><div class="tiny" style="margin-top:10px">Хранится только в этом браузере. Регулярно делай экспорт резервной копии.</div></div>
+          <div class="card"><div id="projectEmpty"><h3>Выбери проект</h3><p>Или создай новый, чтобы начать сохранять его контекст.</p></div><div id="projectEditor" class="hidden">
+            <div class="section-head"><div><h3 id="projectTitle">Проект</h3><span class="tag" id="projectDate">локально</span></div><button class="btn danger small" id="deleteProjectBtn">Удалить</button></div>
+            <div class="field"><label for="projectName">Название</label><input class="input" id="projectName" maxlength="80"></div>
+            <div class="field"><label for="projectSummary">Краткое описание / текущее состояние</label><textarea id="projectSummary" style="min-height:90px"></textarea></div>
+            <div class="field"><label for="projectStack">Стек (через запятую)</label><input class="input" id="projectStack" placeholder="HTML, TypeScript, Three.js"></div>
+            <button class="btn primary" id="saveProjectBtn">Сохранить проект</button>
+            <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+            <h3>Добавить заметку</h3>
+            <div class="field"><label for="noteCategory">Категория</label><select id="noteCategory"><option value="decision">Решение</option><option value="bug">Ошибка</option><option value="task">Задача</option><option value="architecture">Архитектура</option><option value="other">Другое</option></select></div>
+            <div class="field"><label for="noteText">Что нужно сохранить</label><textarea id="noteText" placeholder="Например: сенсорный джойстик использует pointer events; инверсия камеры исправлена..."></textarea></div>
+            <button class="btn" id="addNoteBtn">Сохранить заметку</button>
+            <div class="actions"><button class="btn primary" id="copyContextBtn">Скопировать контекст для ChatGPT</button><button class="btn ghost" id="exportProjectBtn">Экспорт проекта</button></div>
+            <div id="notesList" style="margin-top:12px"></div>
+          </div></div>
+        </div>
+      </div>
+      <div id="page-doctor" class="page hidden">
+        <div class="section-head"><div><h2>HTML Doctor</h2><p>Быстрый статический анализ исходника без его запуска.</p></div><span class="tag">до 1 МБ</span></div>
+        <div class="card">
+          <div class="field"><label for="htmlFile">Загрузить HTML-файл</label><input class="input" type="file" id="htmlFile" accept=".html,.htm,text/html"></div>
+          <div class="field"><label for="htmlSource">Или вставь HTML-код</label><textarea id="htmlSource" style="min-height:250px" placeholder="<!doctype html>\n<html>..."></textarea></div>
+          <div class="actions"><button class="btn primary" id="analyzeHtmlBtn">Проверить код</button><button class="btn ghost" id="copyHtmlReportBtn" disabled>Скопировать отчёт</button><button class="btn ghost" id="clearHtmlBtn">Очистить</button></div>
+        </div>
+        <div id="htmlResults" class="card hidden" style="margin-top:14px"><div class="section-head"><div><h3>Результат анализа</h3><p id="htmlMeta"></p></div><span class="tag" id="htmlScore">Отчёт</span></div><div id="htmlFindings" class="report-list"></div><div class="notice warn" style="margin-top:12px">Проверка статическая: код не исполняется. Она не заменяет запуск игры, проверку консоли, физики и тестирование на реальном устройстве.</div></div>
+      </div>
+      <div id="page-versions" class="page hidden">
+        <div class="section-head"><div><h2>Version Guardian</h2><p>Сравнение двух версий HTML/JS/CSS по строкам.</p></div></div>
+        <div class="card">
+          <div class="two"><div class="field"><label for="oldVersion">Старая версия</label><textarea id="oldVersion" placeholder="Вставь предыдущий исходник..."></textarea></div><div class="field"><label for="newVersion">Новая версия</label><textarea id="newVersion" placeholder="Вставь обновлённый исходник..."></textarea></div></div>
+          <div class="actions"><button class="btn primary" id="compareBtn">Сравнить изменения</button><button class="btn ghost" id="clearDiffBtn">Очистить</button></div>
+        </div>
+        <div id="diffResults" class="card hidden" style="margin-top:14px"><div class="stat-grid" id="diffStats"></div><div id="diffText" class="result" style="margin-top:12px"></div><div class="actions"><button class="btn" id="copyDiffBtn">Скопировать отчёт</button></div></div>
+      </div>
+      <div id="page-fps" class="page hidden">
+        <div class="section-head"><div><h2>FPS Hunter</h2><p>Измерение requestAnimationFrame в изолированном iframe.</p></div></div>
+        <div class="notice warn" style="margin-bottom:12px">Запускай только собственный или проверенный HTML. Предпросмотр изолирован от основной страницы, но его скрипты всё равно могут выполнять код и обращаться к сети. Относительные файлы проекта (текстуры, модели) без отдельной загрузки могут не открыться.</div>
+        <div class="card"><div class="field"><label for="fpsHtml">HTML для запуска</label><textarea id="fpsHtml" placeholder="Вставь свой HTML-файл..."></textarea></div><div class="actions"><button class="btn primary" id="runPreviewBtn">Запустить тест</button><button class="btn danger" id="stopPreviewBtn" disabled>Остановить</button></div><div class="stat-grid" style="margin-top:14px"><div class="stat"><b class="kpi" id="fpsValue">—</b><span>rAF, кадров/с</span></div><div class="stat"><b class="kpi" id="frameValue">—</b><span>Средний интервал, мс</span></div><div class="stat"><b class="kpi" id="sampleValue">0</b><span>Измерений</span></div></div><p class="tiny" style="margin-top:10px">Это частота callback requestAnimationFrame в предпросмотре, а не измерение GPU, draw calls или гарантированный FPS рендеринга. Браузер может ограничивать частоту в фоновой вкладке.</p><iframe id="previewFrame" class="preview hidden" title="Изолированный HTML-предпросмотр" sandbox="allow-scripts"></iframe></div>
+      </div>
+      <div class="footer">OMNI DEV TOOLS Pocket 1.0 · данные остаются в локальном браузере · сделай резервную копию</div>
+    </main>
+  </div>
+</div>
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav active" data-page="home"><span class="ico">⌂</span>Обзор</button>
+  <button class="nav" data-page="memory"><span class="ico">▤</span>Память</button>
+  <button class="nav" data-page="doctor"><span class="ico">⌕</span>HTML</button>
+  <button class="nav" data-page="versions"><span class="ico">⇄</span>Версии</button>
+  <button class="nav" data-page="fps"><span class="ico">◴</span>FPS</button>
+</nav>
+<script>
+(() => {
+  'use strict';
+  const DB_KEY = 'omni_dev_tools_pocket_v1';
+  const $ = id => document.getElementById(id);
+  const safeText = value => String(value ?? '');
+  const now = () => new Date().toISOString();
+  let state = { version: 1, projects: [] };
+  let selectedProjectId = null;
+  let lastHtmlReport = '';
+  let lastDiffReport = '';
+  let previewUrl = null;
+  let fpsSamples = 0;
+  let lastFpsReportAt = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.version === 1 && Array.isArray(parsed.projects)) state = parsed;
+    } catch (error) {
+      console.error('OMNI storage read failed:', error);
+      alert('Не удалось прочитать локальную базу. Сделай импорт резервной копии или очисти данные сайта.');
+    }
+  }
+  function persist() {
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(state));
+      return true;
+    } catch (error) {
+      console.error('OMNI storage write failed:', error);
+      alert('Не удалось сохранить данные. Возможно, переполнено хранилище браузера. Экспортируй резервную копию и удали старые большие заметки.');
+      return false;
+    }
+  }
+  function uid() { return (globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`); }
+  function selectedProject() { return state.projects.find(p => p.id === selectedProjectId) || null; }
+  function formatDate(iso) { try { return new Date(iso).toLocaleString('ru-RU'); } catch { return iso || ''; } }
+  function escapeHtml(text) { return safeText(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function downloadFile(name, content, type='application/json') {
+    const blob = new Blob([content], {type}); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); alert('Скопировано. Теперь вставь текст в ChatGPT.'); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); alert(ok ? 'Скопировано.' : 'Не удалось скопировать. Выдели текст вручную.'); }
+  }
+  function switchPage(page) {
+    document.querySelectorAll('.page').forEach(el => el.classList.toggle('hidden', el.id !== `page-${page}`));
+    document.querySelectorAll('[data-page]').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+    $('hero').classList.toggle('hidden', page !== 'home');
+    if (page === 'memory') renderProjects();
+  }
+  document.querySelectorAll('[data-page]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.go)));
+
+  // MEMORY CORE
+  function renderProjects() {
+    const list = $('projectList'); list.replaceChildren();
+    if (!state.projects.length) {
+      const empty = document.createElement('div'); empty.className = 'notice'; empty.textContent = 'Пока нет проектов. Нажми «Новый проект».'; list.append(empty);
+    }
+    state.projects.forEach(project => {
+      const button = document.createElement('button'); button.className = `project-item${project.id === selectedProjectId ? ' selected' : ''}`;
+      const name = document.createElement('strong'); name.textContent = project.name;
+      const detail = document.createElement('span'); detail.textContent = `${project.notes.length} заметок · ${formatDate(project.updatedAt)}`;
+      button.append(name, detail); button.addEventListener('click', () => { selectedProjectId = project.id; renderProjects(); renderProjectEditor(); }); list.append(button);
+    });
+    renderProjectEditor();
+  }
+  function renderProjectEditor() {
+    const project = selectedProject();
+    $('projectEmpty').classList.toggle('hidden', !!project); $('projectEditor').classList.toggle('hidden', !project);
+    if (!project) return;
+    $('projectTitle').textContent = project.name; $('projectDate').textContent = `обновлён ${formatDate(project.updatedAt)}`;
+    $('projectName').value = project.name; $('projectSummary').value = project.summary || ''; $('projectStack').value = (project.stack || []).join(', ');
+    const notes = $('notesList'); notes.replaceChildren();
+    if (!project.notes.length) { const p = document.createElement('p'); p.className = 'tiny'; p.textContent = 'Заметок пока нет.'; notes.append(p); }
+    project.notes.slice().reverse().forEach(note => {
+      const box = document.createElement('div'); box.className = 'note';
+      const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = `${note.category} · ${formatDate(note.createdAt)}`;
+      const body = document.createElement('div'); body.className = 'body'; body.textContent = note.text;
+      const del = document.createElement('button'); del.className = 'btn danger small'; del.textContent = 'Удалить заметку'; del.style.marginTop = '8px';
+      del.addEventListener('click', () => { if (!confirm('Удалить эту заметку?')) return; project.notes = project.notes.filter(n => n.id !== note.id); project.updatedAt = now(); persist(); renderProjects(); });
+      box.append(meta, body, del); notes.append(box);
+    });
+  }
+  $('newProjectBtn').addEventListener('click', () => {
+    const name = prompt('Название проекта:'); if (!name || !name.trim()) return;
+    const project = { id: uid(), name: name.trim().slice(0,80), summary: '', stack: [], notes: [], createdAt: now(), updatedAt: now() };
+    state.projects.push(project); selectedProjectId = project.id; persist(); renderProjects();
+  });
+  $('saveProjectBtn').addEventListener('click', () => {
+    const p = selectedProject(); if (!p) return;
+    const name = $('projectName').value.trim(); if (!name) return alert('Название не может быть пустым.');
+    p.name = name.slice(0,80); p.summary = $('projectSummary').value.slice(0,12000); p.stack = $('projectStack').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,20); p.updatedAt = now(); persist(); renderProjects(); alert('Проект сохранён.');
+  });
+  $('deleteProjectBtn').addEventListener('click', () => {
+    const p = selectedProject(); if (!p || !confirm(`Удалить проект «${p.name}» и все его заметки?`)) return;
+    state.projects = state.projects.filter(x => x.id !== p.id); selectedProjectId = null; persist(); renderProjects();
+  });
+  $('addNoteBtn').addEventListener('click', () => {
+    const p = selectedProject(); const text = $('noteText').value.trim(); if (!p) return; if (!text) return alert('Сначала напиши заметку.');
+    p.notes.push({ id: uid(), category: $('noteCategory').value, text: text.slice(0,10000), createdAt: now() }); p.updatedAt = now(); $('noteText').value = ''; persist(); renderProjects();
+  });
+  function makeProjectContext(p) {
+    return [`# Проект: ${p.name}`, `Обновлено: ${formatDate(p.updatedAt)}`, '', '## Описание и текущее состояние', p.summary || 'Не заполнено.', '', '## Технологии', (p.stack || []).join(', ') || 'Не указаны.', '', '## Сохранённые заметки', ...(p.notes || []).map(n => `- [${n.category}] ${n.text}`), '', '## Инструкция для ChatGPT', 'Сначала прочитай контекст проекта. Не утверждай, что проверял файлы или запускал проект, если фактически этого не делал. Перед изменениями уточняй недостающий исходник; сохраняй существующие механики и проверяй результаты.'].join('\n');
+  }
+  $('copyContextBtn').addEventListener('click', () => { const p = selectedProject(); if (p) copyText(makeProjectContext(p)); });
+  $('exportProjectBtn').addEventListener('click', () => { const p = selectedProject(); if (p) downloadFile(`omni-${p.name.replace(/[^a-z0-9а-я_-]/gi,'_')}.json`, JSON.stringify(p,null,2)); });
+
+  // HTML DOCTOR
+  function analyzeHTML(source, fileName='pasted.html') {
+    const findings = []; const add = (level, text) => findings.push({level,text});
+    if (source.length > 1_000_000) return { findings:[{level:'error',text:'Файл больше ограничения 1 МБ.'}], stats:{chars:source.length,lines:source.split(/\r?\n/).length,scripts:0,ids:0} };
+    if (!/<!doctype\s+html/i.test(source)) add('warning','Не найден <!doctype html>. В некоторых браузерах может включиться quirks mode.');
+    if (!/<html\b/i.test(source) || !/<\/html\s*>/i.test(source)) add('error','Не найден полный корневой элемент <html>...</html>.');
+    if (!/<head\b/i.test(source)) add('warning','Не найден <head>.');
+    if (!/<body\b/i.test(source)) add('warning','Не найден <body>.');
+    if (!/<meta\b[^>]*charset\s*=/i.test(source)) add('warning','Не задана кодировка через <meta charset>.');
+    if (!/<meta\b[^>]*name\s*=\s*["']viewport["']/i.test(source)) add('warning','Нет meta viewport — мобильная вёрстка может масштабироваться неправильно.');
+    const ids = [...source.matchAll(/\bid\s*=\s*(["'])(.*?)\1/gi)].map(m=>m[2]);
+    const count = new Map(); ids.forEach(id=>count.set(id,(count.get(id)||0)+1));
+    [...count].filter(([,n])=>n>1).forEach(([id,n])=>add('error',`ID «${id}» встречается ${n} раз. ID должны быть уникальными.`));
+    const idSet = new Set(ids);
+    const refs = [...source.matchAll(/\b(?:for|aria-labelledby|aria-controls)\s*=\s*(["'])(.*?)\1/gi)];
+    refs.forEach(m=>m[2].split(/\s+/).filter(Boolean).forEach(id=>{if(!idSet.has(id)) add('warning',`Атрибут ссылается на отсутствующий ID «${id}».`);}));
+    const openScript = (source.match(/<script\b/gi)||[]).length, closeScript = (source.match(/<\/script\s*>/gi)||[]).length;
+    if(openScript!==closeScript) add('error',`Количество открывающих и закрывающих script-тегов не совпадает (${openScript}/${closeScript}).`);
+    if(/<script\b[^>]*\bsrc\s*=\s*["']https?:\/\//i.test(source)) add('info','Есть внешние скрипты. Для офлайн-режима они могут быть недоступны.');
+    if(/https?:\/\//i.test(source)) add('info','Обнаружены абсолютные HTTP(S)-ссылки. Проверь доступность ресурсов и CORS там, где он нужен.');
+    if(/<canvas\b/i.test(source) && !/(webgl|canvas|getContext)/i.test(source)) add('info','Найден canvas, но в исходнике не обнаружены очевидные вызовы Canvas/WebGL API. Возможно, логика находится во внешнем скрипте.');
+    if(/requestAnimationFrame\s*\(/.test(source) && !/cancelAnimationFrame/.test(source)) add('info','Есть requestAnimationFrame. Проверь остановку игрового цикла при паузе/скрытии вкладки.');
+    if(/localStorage\.(?:setItem|removeItem|clear)/.test(source) && !/try\s*\{[\s\S]{0,500}localStorage/i.test(source)) add('info','Найдена запись в localStorage. Желательно обработать ошибку переполнения хранилища.');
+    if(!findings.length) add('ok','Очевидных проблем быстрая проверка не обнаружила. Это не доказывает, что игра работает без ошибок.');
+    return {findings,stats:{chars:source.length,lines:source.split(/\r?\n/).length,scripts:openScript,ids:ids.length,fileName}};
+  }
+  function renderHtmlReport(result) {
+    $('htmlResults').classList.remove('hidden'); $('htmlMeta').textContent = `${result.stats.fileName} · ${result.stats.lines} строк · ${result.stats.chars} символов · ${result.stats.ids} ID · ${result.stats.scripts} script`;
+    const errors=result.findings.filter(x=>x.level==='error').length, warnings=result.findings.filter(x=>x.level==='warning').length;
+    $('htmlScore').textContent = `${errors} ошибок · ${warnings} предупреждений`;
+    const container=$('htmlFindings'); container.replaceChildren();
+    result.findings.forEach(f=>{const el=document.createElement('div');el.className=`finding ${f.level}`;el.textContent=`${f.level.toUpperCase()}: ${f.text}`;container.append(el);});
+    lastHtmlReport = [`HTML DOCTOR REPORT`, `File: ${result.stats.fileName}`, `Lines: ${result.stats.lines}`, `Characters: ${result.stats.chars}`, '', ...result.findings.map(f=>`${f.level.toUpperCase()}: ${f.text}`), '', 'Static heuristic analysis only. No code execution or browser gameplay test.'].join('\n');
+    $('copyHtmlReportBtn').disabled=false;
+  }
+  $('analyzeHtmlBtn').addEventListener('click', () => { const source=$('htmlSource').value; if(!source.trim()) return alert('Вставь HTML или выбери файл.'); renderHtmlReport(analyzeHTML(source)); });
+  $('htmlFile').addEventListener('change', async e => { const file=e.target.files?.[0]; if(!file)return; if(file.size>1_000_000){alert('Файл больше 1 МБ.');e.target.value='';return;} try{$('htmlSource').value=await file.text();}catch{alert('Не удалось прочитать файл.');} });
+  $('copyHtmlReportBtn').addEventListener('click',()=>{if(lastHtmlReport)copyText(lastHtmlReport)});
+  $('clearHtmlBtn').addEventListener('click',()=>{$('htmlSource').value='';$('htmlFile').value='';$('htmlResults').classList.add('hidden');$('copyHtmlReportBtn').disabled=true;lastHtmlReport='';});
+
+  // VERSION GUARDIAN
+  function compareLines(oldText,newText) {
+    const a=oldText.replace(/\r\n/g,'\n').split('\n'), b=newText.replace(/\r\n/g,'\n').split('\n');
+    if(a.length*b.length>1_000_000) throw new Error('Слишком большие версии для точного сравнения. Раздели файл на части (лимит произведения строк — 1 000 000).');
+    const dp=Array.from({length:a.length+1},()=>new Uint32Array(b.length+1));
+    for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    let i=0,j=0,added=0,removed=0;const out=[];
+    while(i<a.length&&j<b.length){if(a[i]===b[j]){out.push('  '+a[i]);i++;j++;}else if(dp[i+1][j]>=dp[i][j+1]){out.push('- '+a[i]);removed++;i++;}else{out.push('+ '+b[j]);added++;j++;}}
+    while(i<a.length){out.push('- '+a[i++]);removed++;}while(j<b.length){out.push('+ '+b[j++]);added++;}
+    return {added,removed,unchanged:dp[0][0],text:out.join('\n')};
+  }
+  $('compareBtn').addEventListener('click',()=>{
+    const oldText=$('oldVersion').value,newText=$('newVersion').value;if(!oldText.trim()||!newText.trim())return alert('Заполни оба поля.');
+    try{const d=compareLines(oldText,newText);$('diffResults').classList.remove('hidden');$('diffStats').innerHTML=`<div class="stat"><b>${d.added}</b><span>Добавлено строк</span></div><div class="stat"><b>${d.removed}</b><span>Удалено строк</span></div><div class="stat"><b>${d.unchanged}</b><span>Совпадает</span></div>`;$('diffText').textContent=d.text;lastDiffReport=`VERSION GUARDIAN\nAdded: ${d.added}\nRemoved: ${d.removed}\nUnchanged: ${d.unchanged}\n\n${d.text}`;}catch(err){alert(err.message);}
+  });
+  $('copyDiffBtn').addEventListener('click',()=>{if(lastDiffReport)copyText(lastDiffReport)});
+  $('clearDiffBtn').addEventListener('click',()=>{$('oldVersion').value='';$('newVersion').value='';$('diffResults').classList.add('hidden');lastDiffReport='';});
+
+  // FPS HUNTER — sandboxed preview, rAF timing only.
+  function stopPreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}$('previewFrame').src='about:blank';$('previewFrame').classList.add('hidden');$('stopPreviewBtn').disabled=true;}
+  $('runPreviewBtn').addEventListener('click',()=>{
+    const src=$('fpsHtml').value;if(!src.trim())return alert('Вставь HTML-код игры.');if(src.length>1_000_000)return alert('Исходник больше 1 МБ.');stopPreview();fpsSamples=0;lastFpsReportAt=0;$('fpsValue').textContent='…';$('frameValue').textContent='…';$('sampleValue').textContent='0';
+    const probe=`<script>(function(){let last=0,count=0,total=0,windowStart=performance.now();function tick(t){if(last){const d=t-last;if(d>0&&d<1000){total+=d;count++;}}last=t;if(t-windowStart>=1000){const fps=count*1000/(t-windowStart);const avg=count?total/count:0;parent.postMessage({type:'omni-fps',fps,avg,count},'*');count=0;total=0;windowStart=t;}requestAnimationFrame(tick);}requestAnimationFrame(tick);})();<\/script>`;
+    let html=src;
+    if(/<\/body\s*>/i.test(html)) html=html.replace(/<\/body\s*>/i,probe+'</body>'); else html+=probe;
+    const blob=new Blob([html],{type:'text/html'});previewUrl=URL.createObjectURL(blob);$('previewFrame').src=previewUrl;$('previewFrame').classList.remove('hidden');$('stopPreviewBtn').disabled=false;
+  });
+  $('stopPreviewBtn').addEventListener('click',stopPreview);
+  window.addEventListener('message',event=>{
+    if(event.source!==$('previewFrame').contentWindow||!event.data||event.data.type!=='omni-fps')return;
+    const fps=Number(event.data.fps),avg=Number(event.data.avg),count=Number(event.data.count);if(!Number.isFinite(fps)||!Number.isFinite(avg))return;
+    $('fpsValue').textContent=fps.toFixed(1);$('frameValue').textContent=avg.toFixed(2);fpsSamples+=Math.max(0,count);$('sampleValue').textContent=String(fpsSamples);
+  });
+
+  // BACKUP / RESTORE
+  $('exportAllBtn').addEventListener('click',()=>downloadFile(`omni-backup-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(state,null,2)));
+  $('importAllInput').addEventListener('change',async e=>{
+    const file=e.target.files?.[0];if(!file)return;if(file.size>5_000_000){alert('Резервная копия больше 5 МБ.');e.target.value='';return;}
+    try{const parsed=JSON.parse(await file.text());if(!parsed||parsed.version!==1||!Array.isArray(parsed.projects))throw new Error('Неизвестный формат резервной копии.');if(!confirm(`Импортировать ${parsed.projects.length} проектов? Текущие данные будут заменены.`))return;state=parsed;selectedProjectId=null;persist();renderProjects();alert('Импорт завершён.');}catch(err){alert(`Ошибка импорта: ${err.message}`);}finally{e.target.value='';}
+  });
+
+  loadState(); renderProjects(); switchPage('home');
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA offline registration failed:',err)));
+  }
+})();
+</script>
+</body>
+</html>
